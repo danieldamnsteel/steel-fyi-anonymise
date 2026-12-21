@@ -1,7 +1,7 @@
 // Anonymiser engine: finds personal and corporate data, builds consistent
 // pseudonyms, applies them, and re-scans the output for anything left.
 // Pure JavaScript, no network, no storage. Runs in the browser and in Node.
-import WORDS_STR from './words.js?v=20261221c';
+import WORDS_STR from './words.js?v=20261221e';
 
 /* ------------------------------------------------------------------ */
 /* Word lists                                                          */
@@ -924,7 +924,8 @@ export function createEngine({ nlp } = {}) {
     const f = fold(x.text);
     const forms = new Set([f, f.toUpperCase()]);
     if (/^\p{Ll}/u.test(f)) forms.add(cap(f));
-    return [...forms].map((s) => s.split(/\s+/).map(esc).join('\\s+')).join('|');
+    const joiner = x.role === 'initialLast' ? '(?:\\.\\s?|\\s+)' : '\\s+';
+    return [...forms].map((s) => s.split(/\s+/).map(esc).join(joiner)).join('|');
   }
 
   function makeMatcher(entities, { countOnly = false } = {}) {

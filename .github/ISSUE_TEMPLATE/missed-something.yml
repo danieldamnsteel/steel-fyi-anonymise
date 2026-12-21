@@ -1,0 +1,17 @@
+name: It missed something
+description: Personal or company data that wasn't caught, or something replaced that shouldn't be
+labels: [detection]
+body:
+  - type: markdown
+    attributes:
+      value: "**Please don't paste real personal data or attach the real document.** Recreate the problem with made-up details (Buffy Summers, Project Orchid)."
+  - type: input
+    id: filetype
+    attributes: { label: File type, placeholder: ".docx, .xlsx, .pdf, pasted text..." }
+  - type: textarea
+    id: what
+    attributes: { label: What happened?, description: "What it missed or wrongly changed, and where (body, header, comment, sheet name...)." }
+    validations: { required: true }
+  - type: textarea
+    id: example
+    attributes: { label: Made-up example that shows it, render: text }

@@ -6,19 +6,23 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; worker-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Free document anonymiser: remove personal data in your browser | steel.fyi</title>
-<meta name="description" content="Anonymise or pseudonymise Word, Excel, PowerPoint, PDF, email and text files for free. Removes names, companies, emails, phone numbers, addresses and ID numbers. Runs in your browser: nothing is uploaded or kept.">
+<meta name="description" content="Anonymise or pseudonymise Word, Excel, PowerPoint, PDF, email and text files for free. Removes names, companies, emails, phone numbers, addresses and ID numbers. Runs in your browser: your files are never sent anywhere or kept.">
 <link rel="canonical" href="https://anonymise.steel.fyi/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Free document anonymiser | steel.fyi">
-<meta property="og:description" content="Remove or swap personal and company data in your files. Runs in your browser. Nothing is uploaded or kept.">
+<meta property="og:description" content="Remove or swap personal and company data in your files. Runs in your browser. Your files are never sent anywhere.">
 <meta property="og:url" content="https://anonymise.steel.fyi/">
-<meta property="og:image" content="https://anonymise.steel.fyi/img/steel-fyi-logo.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://anonymise.steel.fyi/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Anonymise documents without sending them anywhere. anonymise.steel.fyi">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://anonymise.steel.fyi/img/og.png">
 <meta name="theme-color" content="#07070B">
 <link rel="icon" type="image/png" href="img/steel-fyi-logo.png">
 <link rel="apple-touch-icon" href="img/steel-fyi-logo.png">
 <link rel="preload" href="fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261221c">
+<link rel="stylesheet" href="css/site.css?v=20261221e">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -29,14 +33,14 @@
       "url": "https://anonymise.steel.fyi/",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Any (runs in a web browser)",
-      "description": "Anonymise or pseudonymise Word, Excel, PowerPoint, PDF, email and text files in your browser. Nothing is uploaded or kept.",
+      "description": "Anonymise or pseudonymise Word, Excel, PowerPoint, PDF, email and text files in your browser. Your files are never sent anywhere or kept.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
       "publisher": { "@type": "Organization", "name": "steel.fyi", "url": "https://www.steel.fyi/" }
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "Are my files uploaded anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. The tool runs entirely in your browser. Your files are read, changed and saved on your own device. I never see them, and the page's security policy blocks it from sending data anywhere. The host, Cloudflare, only sees normal page requests (IP address, browser type, time), never your files." } },
+        { "@type": "Question", "name": "Are my files sent anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "No. The tool runs entirely in your browser. Your files are read, changed and saved on your own device. I never see them, and the page's security policy blocks it from sending data anywhere. The host, Cloudflare, only sees normal page requests (IP address, browser type, time), never your files." } },
         { "@type": "Question", "name": "What file types does it work with?", "acceptedAnswer": { "@type": "Answer", "text": "Word (.docx), Excel (.xlsx), PowerPoint (.pptx), OpenDocument (.odt, .ods, .odp), PDF (returned as text), email (.eml), web pages (.html), and text files such as .txt, .csv, .md and .json." } },
         { "@type": "Question", "name": "What is the difference between anonymising and pseudonymising?", "acceptedAnswer": { "@type": "Answer", "text": "Anonymising removes the link to a person for good. Pseudonymising swaps details for consistent stand-ins, such as Person 1 or a made-up name, so the document still reads well. If someone keeps a key that links stand-ins back to real people, the data is still personal data under UK GDPR." } },
         { "@type": "Question", "name": "Will it catch everything?", "acceptedAnswer": { "@type": "Answer", "text": "No automatic tool can promise that. This one searches hidden parts of files too, then scans its own output a second time and lists anything that still looks personal. Always read the result before you share it." } },
@@ -48,24 +52,24 @@
 </script>
 <script src="js/host.js"></script>
 <script src="vendor/compromise.js" defer></script>
-<script type="module" src="js/app.js?v=20261221c"></script>
+<script type="module" src="js/app.js?v=20261221e"></script>
 </head>
 <body>
 <a class="skip" href="#tool">Skip to the tool</a>
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="https://www.steel.fyi/" aria-label="steel.fyi home"><img src="img/steel-fyi-logo.png" alt="steel.fyi" width="44" height="44"><span>steel.fyi</span></a>
-    <nav aria-label="Page sections"><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#limits">Limits</a><a href="#faq">FAQ</a></nav>
+    <nav aria-label="Page sections"><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#limits">Limits</a><a href="#faq">FAQ</a><a href="#feedback">Feedback</a></nav>
   </div>
 </header>
 
 <main>
 <section class="hero wrap">
   <p class="eyebrow">Free tool · Runs in your browser</p>
-  <h1>Anonymise documents <span class="hl">without uploading them.</span></h1>
+  <h1>Anonymise documents <span class="hl">without sending them anywhere.</span></h1>
   <p class="lede">Remove or swap names, companies, emails, phone numbers, addresses and ID numbers in Word, Excel, PowerPoint, PDF, email and text files. Your files never leave your device.</p>
   <ul class="trust" aria-label="Why it is safe">
-    <li><strong>Nothing uploaded</strong><span>Files are read and changed on your device.</span></li>
+    <li><strong>Nothing sent</strong><span>Your browser opens your files on your device. No copy goes anywhere.</span></li>
     <li><strong>Nothing kept</strong><span>No server code, no cookies, no storage. <a href="#privacy">Exactly what that means</a></span></li>
     <li><strong>Checked twice</strong><span>The result is scanned again for anything left.</span></li>
   </ul>
@@ -89,16 +93,16 @@
 
     <fieldset class="modes">
       <legend>Replace what's found with</legend>
-      <label class="mode"><input type="radio" name="mode" value="pseudonym" checked><span><strong>Made-up names</strong><em>Priya Raman → Alex Ashdown</em></span></label>
-      <label class="mode"><input type="radio" name="mode" value="label"><span><strong>Labels</strong><em>Priya Raman → [Person 1]</em></span></label>
-      <label class="mode"><input type="radio" name="mode" value="redact"><span><strong>Blackout</strong><em>Priya Raman → [REDACTED]</em></span></label>
+      <label class="mode"><input type="radio" name="mode" value="pseudonym" checked><span><strong>Made-up names</strong><em>Buffy Summers → Alex Ashdown</em></span></label>
+      <label class="mode"><input type="radio" name="mode" value="label"><span><strong>Labels</strong><em>Buffy Summers → [Person 1]</em></span></label>
+      <label class="mode"><input type="radio" name="mode" value="redact"><span><strong>Blackout</strong><em>Buffy Summers → [REDACTED]</em></span></label>
     </fieldset>
 
     <details class="advanced">
       <summary>More options</summary>
       <div class="adv-grid">
-        <label>Always remove these<small>One per line. Add <code>= replacement</code> to choose what it becomes, e.g. <code>Acme Ltd = Bluebell</code></small>
-          <textarea id="always" rows="4" placeholder="Acme Ltd = Bluebell&#10;Project Falcon"></textarea></label>
+        <label>Always remove these<small>One per line. Add <code>= replacement</code> to choose what it becomes, e.g. <code>Project Orchid = Project Bluebell</code></small>
+          <textarea id="always" rows="4" placeholder="Project Orchid = Project Bluebell&#10;Sunnydale High"></textarea></label>
         <label>Never change these<small>One per line. Words that should stay as they are.</small>
           <textarea id="never" rows="4" placeholder="ISO 27001&#10;Microsoft"></textarea></label>
       </div>
@@ -155,20 +159,20 @@
   <h2>Three steps, all on your device</h2>
   <ol class="how">
     <li><strong>Find.</strong> It reads every part of the file, including headers, footers, comments, tracked changes, sheet names, speaker notes, link targets and document properties. It looks for patterns (emails, phone numbers, postcodes, bank and ID numbers, keys), for names in context (greetings, sign-offs, "Prepared by:", job titles, company endings like Ltd), and for any capitalised word that isn't in the dictionary.</li>
-    <li><strong>Check.</strong> Everything found is listed for you to tick or untick, with a live preview. Every name is spread to its other spellings: Priya Raman also catches Priya, Raman, Raman's, P. Raman, RAMAN and priya.raman.</li>
+    <li><strong>Check.</strong> Everything found is listed for you to tick or untick, with a live preview. Every name is spread to its other spellings: Buffy Summers also catches Buffy, Summers, Summers', B. Summers, SUMMERS and buffy.summers. It leaves the word "summers" alone when it's just a time of year.</li>
     <li><strong>Re-scan.</strong> After replacing, the tool scans its own output from scratch and tells you about anything that still looks personal, so you can add it and run again.</li>
   </ol>
 </section>
 
 <section id="privacy" class="wrap band">
   <p class="eyebrow">Privacy</p>
-  <h2>Nothing is uploaded. Nothing is kept. Here's exactly what that means.</h2>
+  <h2>Nothing is sent. Nothing is kept. Here's exactly what that means.</h2>
   <p class="intro">I want you to be able to trust this tool, so here is exactly what happens to your files, including the one thing that isn't zero.</p>
   <div class="cols">
     <div>
       <h3 class="sub">What happens to your files</h3>
       <ul class="ticks">
-        <li><strong>Your files never leave your device.</strong> The tool runs inside your browser. Reading, finding, replacing and saving all happen on your own computer or phone.</li>
+        <li><strong>Your files never leave your device.</strong> Yes, you "add" them to the page. All that does is let your browser open them, like opening a file in Word. Reading, finding, replacing and saving all happen on your own computer or phone. No copy goes anywhere.</li>
         <li><strong>There is no server code behind this page.</strong> There is nowhere for a file to go. I can't see your files and nobody else can either. There is nothing to store and nothing to log.</li>
         <li><strong>The page blocks itself from sending data.</strong> Its security policy (<code>connect-src 'none'</code>) stops it making any network request after it has loaded. Even if bad code somehow got into the page, it couldn't send your files anywhere.</li>
         <li><strong>No cookies, no analytics, no trackers.</strong> No fonts or scripts from other websites. Everything the page needs comes from this site.</li>
@@ -183,7 +187,7 @@
       <h3>Don't take my word for it</h3>
       <p>Open your browser's developer tools, go to the <strong>Network</strong> tab, then use the tool. You'll see nothing sent.</p>
       <p>Or load this page, turn off your Wi-Fi, and use it offline. It still works, because it never needed the internet to process anything.</p>
-      <p>The code isn't minified or hidden. You can read every line in your browser's developer tools.</p>
+      <p>The code isn't minified or hidden. Read every line in your browser's developer tools, or on <a href="https://github.com/danieldamnsteel/steel-fyi-anonymise">GitHub</a>.</p>
     </div>
   </div>
 </section>
@@ -204,21 +208,33 @@
   <p class="eyebrow">FAQ</p>
   <h2>Questions</h2>
   <div class="faq">
-    <details><summary>Are my files uploaded anywhere?</summary><p>No. Everything happens inside your browser on your own device. I never see your files, and the page's security policy blocks it from sending data anywhere.</p></details>
+    <details><summary>Are my files sent anywhere?</summary><p>No. When you add a file, your browser opens it on your own device, the same way Word would. No copy is sent to me, to Cloudflare or to anyone else, and the page's security policy blocks it from sending data anywhere.</p></details>
     <details><summary>Do you keep any logs or copies?</summary><p>No. I don't keep anything, because nothing reaches me. The only record anywhere is the normal one every website has: Cloudflare, the host, sees that a browser loaded the page (IP address, browser type, time). It never sees your files or text.</p></details>
     <details><summary>What file types does it work with?</summary><p>Word (.docx), Excel (.xlsx), PowerPoint (.pptx), OpenDocument (.odt, .ods, .odp), PDF (returned as text), email (.eml, with attachments removed), web pages (.html), and text files such as .txt, .csv, .md and .json. Files come back in the same format, with "(anonymised)" added to the name.</p></details>
     <details><summary>What's the difference between anonymising and pseudonymising?</summary><p>Anonymising removes the link to a person for good. Pseudonymising swaps details for consistent stand-ins, such as [Person 1] or a made-up name, so the document still reads well. The same person always gets the same stand-in, across every file you add at once.</p></details>
     <details><summary>Can I get the original details back?</summary><p>Only with the key, which you can choose to download at the end. Without it, there is no record of what was replaced. The tool doesn't keep one and neither do I.</p></details>
     <details><summary>Will it catch everything?</summary><p>No, and I won't pretend otherwise. No automatic tool can promise that. This one reads the hidden parts of files, spreads every name to its other spellings, and scans its own output a second time. Always read the result before you share it.</p></details>
     <details><summary>Does it work on a phone?</summary><p>Yes, in any up-to-date browser. Large files are easier on a computer.</p></details>
+    <details><summary>Can I read the code?</summary><p>Yes. It's all on <a href="https://github.com/danieldamnsteel/steel-fyi-anonymise">GitHub</a>, so you or your security team can check exactly what it does.</p></details>
     <details><summary>Who made it?</summary><p>I did. I'm Dan Steel at <a href="https://www.steel.fyi/">steel.fyi</a>: ISO 27001 audits and implementation, and fractional CISO support. I anonymise documents all the time in my own client work, so I built the tool I wanted and made it free for everyone.</p></details>
   </div>
+</section>
+
+<section id="feedback" class="wrap band">
+  <p class="eyebrow">Feedback</p>
+  <h2>Tell me what's missing</h2>
+  <p class="intro">Found something it didn't catch? Want a file type or feature it doesn't have yet? I read everything.</p>
+  <div class="fb">
+    <a class="btn primary" href="mailto:hello@steel.fyi?subject=Anonymiser%20feedback">Email me</a>
+    <a class="btn" href="https://github.com/danieldamnsteel/steel-fyi-anonymise/issues/new/choose" rel="noopener">Raise it on GitHub</a>
+  </div>
+  <p class="small fb-note">Please don't send me the document that went wrong. Describe it, or recreate the problem with made-up details like "Buffy Summers". That way your data still never leaves your hands.</p>
 </section>
 </main>
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <p><a href="https://www.steel.fyi/">steel.fyi</a> · Information security, ISO 27001 and fractional CISO</p>
+    <p><a href="https://www.steel.fyi/">steel.fyi</a> · Information security, ISO 27001 and fractional CISO · <a href="https://github.com/danieldamnsteel/steel-fyi-anonymise">Source code</a> · <a href="#feedback">Feedback</a></p>
     <p class="small">Built with <a href="vendor/pdfjs-LICENSE.txt">pdf.js</a> (Apache 2.0), <a href="vendor/compromise-LICENSE.txt">compromise</a> (MIT) and the <a href="vendor/scowl-COPYRIGHT.txt">SCOWL</a> word list. Provided as is, without warranty. Check every result before you share it.</p>
   </div>
 </footer>

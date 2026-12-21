@@ -215,3 +215,6 @@ textarea:focus, input:focus, select:focus { border-color: var(--cy); outline: no
 .ticks + .sub { margin-top: 28px; }
 .ticks strong { color: var(--ink); }
 .trust span a { color: var(--cy); }
+.fb { display: flex; gap: 12px; flex-wrap: wrap; margin: 4px 0 16px; }
+.fb .btn { text-decoration: none; display: inline-block; }
+.fb-note { color: var(--mute); max-width: 70ch; }

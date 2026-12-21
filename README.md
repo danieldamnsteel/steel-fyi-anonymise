@@ -41,7 +41,7 @@ node tests/run.mjs tests/fixtures "$TMPDIR/anon-out" pseudonym   # also: label, 
 - Never turn on Cloudflare Web Analytics: the privacy text says it is off.
 
 To release a change:
-1. Bump `?v=` in index.html and every import (`sed -i '' 's/v=20261221c/v=NEW/g' public/index.html public/js/*.js`).
+1. Bump `?v=` in index.html and every import: `sed -i '' 's/v=20261221e/v=NEWVERSION/g' public/index.html public/js/*.js` (current: 20261221d).
 2. Run `node tests/run.mjs tests/fixtures "$TMPDIR/out" label` and check "TOTAL planted values left: 0".
 3. `cd public && zip -qr -X ../dist/anonymise-site.zip . -x '.*'`
 4. Cloudflare > Workers & Pages > steel-fyi-anonymise > Create deployment > upload the zip.

@@ -1,7 +1,7 @@
 // Page logic. Everything stays in this tab's memory: no network, no storage.
-import { createEngine, CATEGORY_INFO } from './engine.js?v=20261221c';
-import { readFile, preloadPdf } from './formats.js?v=20261221c';
-import { writeZip } from './zip.js?v=20261221c';
+import { createEngine, CATEGORY_INFO } from './engine.js?v=20261221e';
+import { readFile, preloadPdf } from './formats.js?v=20261221e';
+import { writeZip } from './zip.js?v=20261221e';
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };

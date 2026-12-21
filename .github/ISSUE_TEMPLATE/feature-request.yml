@@ -1,0 +1,8 @@
+name: Feature request
+description: A file type, option or improvement you'd like
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: What would you like it to do?, description: "And what you'd use it for." }
+    validations: { required: true }
