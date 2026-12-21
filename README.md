@@ -35,14 +35,12 @@ node tests/run.mjs tests/fixtures "$TMPDIR/anon-out" pseudonym   # also: label, 
 
 ## Deploy (live since 21 Dec 2026)
 
-- Cloudflare Pages project `steel-fyi-anonymise`, **Direct Upload**.
-- Domains: anonymise.steel.fyi (main) and anonymize.steel.fyi, both CNAME to steel-fyi-anonymise.pages.dev in Wix DNS. `js/host.js` sends anonymize and *.pages.dev to anonymise.steel.fyi.
+- Cloudflare Pages project `anonymise-steel-fyi`, connected to this GitHub repo. Every push to `main` deploys automatically. Output folder: `public`, no build step.
+- Domains: anonymise.steel.fyi (main) and anonymize.steel.fyi, both CNAME to anonymise-steel-fyi.pages.dev in Wix DNS. `js/host.js` sends anonymize and *.pages.dev to anonymise.steel.fyi.
 - steel.fyi menu: SERVICES > "Free Document Anonymiser" links here.
 - Never turn on Cloudflare Web Analytics: the privacy text says it is off.
 
 To release a change:
-1. Bump `?v=` in index.html and every import: `sed -i '' 's/v=20261221e/v=NEWVERSION/g' public/index.html public/js/*.js` (current: 20261221d).
+1. Bump `?v=` in index.html and every import (current: 20261221e): `sed -i '' 's/v=20261221e/v=NEWVERSION/g' public/index.html public/js/*.js`
 2. Run `node tests/run.mjs tests/fixtures "$TMPDIR/out" label` and check "TOTAL planted values left: 0".
-3. `cd public && zip -qr -X ../dist/anonymise-site.zip . -x '.*'`
-4. Cloudflare > Workers & Pages > steel-fyi-anonymise > Create deployment > upload the zip.
-5. Commit and push to github.com/danieldamnsteel/steel-fyi-anonymise.
+3. Commit and push to `main`. Cloudflare deploys it within a minute or two.
