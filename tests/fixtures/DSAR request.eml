@@ -1,0 +1,30 @@
+Received: from mail.quillfeather.co.uk (mail.quillfeather.co.uk [203.0.113.45]) by mx.example.net
+Message-ID: <abc123@quillfeather.co.uk>
+From: =?UTF-8?Q?Ren=C3=A9e_Haverstock?= <renee.haverstock@quillfeather.co.uk>
+To: "Benedikt Zawadzki" <b.zawadzki@quillfeather.co.uk>
+Subject: DSAR for Mr Ignatius Bellweather
+Date: Mon, 3 Nov 2026 10:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="XYZ"
+
+--XYZ
+Content-Type: multipart/alternative; boundary="ALT"
+
+--ALT
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Hi Benedikt,=0A=0AIgnatius Bellweather (DOB 14/02/1981, NI AB 12 34 56 C) asked for his data. His address is Flat 2, 7 Corris=
+ton Mews, Bolton BL1 4QR.=0A=0AThanks,=0ARen=C3=A9e=0A
+--ALT
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Hi <b>Benedikt</b>,</p><p>Ignatius <i>Bellweather</i> asked for his data. <a href="mailto:ignatius.b@hotmail.com">Email him</a></p><img src="https://track.example.org/open?u=renee.haverstock@quillfeather.co.uk"></body></html>
+--ALT--
+--XYZ
+Content-Type: application/pdf; name="Bellweather passport.pdf"
+Content-Disposition: attachment; filename="Bellweather passport.pdf"
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjQK
+--XYZ--

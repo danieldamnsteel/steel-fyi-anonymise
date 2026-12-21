@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://anonymise.steel.fyi/sitemap.xml

@@ -1,0 +1,4 @@
+tests/compromise.cjs
+node_modules/
+.DS_Store
+dist/
