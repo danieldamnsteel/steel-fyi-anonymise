@@ -2,7 +2,7 @@
 // (including hidden places: headers, footers, comments, tracked changes,
 // document properties, sheet names, link targets) and can rebuild the file
 // with new text. Everything happens in memory in the browser.
-import { readZip, writeZip, isZip } from './zip.js?v=20261221e';
+import { readZip, writeZip, isZip } from './zip.js?v=20261221f';
 
 const dec = new TextDecoder('utf-8');
 const enc = new TextEncoder();

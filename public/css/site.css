@@ -120,6 +120,9 @@ textarea:focus, input:focus, select:focus { border-color: var(--cy); outline: no
 .count { color: var(--dim); font-size: .82rem; white-space: nowrap; font-family: var(--mono); }
 .list { border: 1px solid var(--line); border-radius: 12px; max-height: 520px; overflow: auto; background: #09090E; }
 .group-h { position: sticky; top: 0; background: #101018; border-bottom: 1px solid var(--line); padding: 8px 12px; font: 600 .72rem/1 var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--mute); display: flex; justify-content: space-between; z-index: 1; }
+.group-h { align-items: center; padding-left: 12px; }
+.group-all { display: flex; gap: 10px; align-items: center; cursor: pointer; }
+.group-all input[type=checkbox] { accent-color: var(--cy); width: 16px; height: 16px; margin: 0; }
 .row { display: grid; grid-template-columns: 22px minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 12px; border-bottom: 1px solid #15151E; }
 .row:last-child { border-bottom: 0; }
 .row input[type=checkbox] { accent-color: var(--cy); width: 16px; height: 16px; }

@@ -1,7 +1,7 @@
 // Page logic. Everything stays in this tab's memory: no network, no storage.
-import { createEngine, CATEGORY_INFO } from './engine.js?v=20261221e';
-import { readFile, preloadPdf } from './formats.js?v=20261221e';
-import { writeZip } from './zip.js?v=20261221e';
+import { createEngine, CATEGORY_INFO } from './engine.js?v=20261221f';
+import { readFile, preloadPdf } from './formats.js?v=20261221f';
+import { writeZip } from './zip.js?v=20261221f';
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -172,13 +172,42 @@ function renderList() {
     const items = ents.filter((e) => !q || e.value.toLowerCase().includes(q));
     if (!items.length) continue;
     const h = el('div', 'group-h');
-    h.append(el('span', null, CATEGORY_INFO[c].label), el('span', null, String(items.length)));
+    // One box per section: tick or untick everything in it (respects the search filter).
+    const all = el('input');
+    all.type = 'checkbox';
+    const onCount = items.filter((e) => e.on).length;
+    all.checked = onCount === items.length;
+    all.indeterminate = onCount > 0 && onCount < items.length;
+    all.setAttribute('aria-label', `Replace all ${CATEGORY_INFO[c].label}`);
+    all.title = all.checked ? 'Untick everything in this section' : 'Tick everything in this section';
+    all.addEventListener('change', () => {
+      for (const e of items) { e.on = all.checked; setOverride(e, { on: all.checked }); }
+      replan(); renderCats(); renderList(); renderPreview();
+    });
+    const lab = el('label', 'group-all');
+    lab.append(all, el('span', null, CATEGORY_INFO[c].label));
+    h.append(lab, el('span', null, `${onCount}/${items.length}`));
     list.append(h);
     for (const e of items) { list.append(rowFor(e)); shown++; }
   }
   if (!shown) list.append(el('div', 'empty', state.ents.length ? 'Nothing matches that search.' : 'Nothing personal was found. Add anything that was missed below.'));
   const on = state.ents.filter((e) => e.on).length;
   $('#count').textContent = `${on} of ${state.ents.length} on`;
+}
+
+function syncGroupBoxes() {
+  for (const h of document.querySelectorAll('#list .group-h')) {
+    const rows = [];
+    for (let n = h.nextElementSibling; n && !n.classList.contains('group-h'); n = n.nextElementSibling) {
+      const cb = n.querySelector('input[type=checkbox]');
+      if (cb) rows.push(cb.checked);
+    }
+    const on = rows.filter(Boolean).length;
+    const all = h.querySelector('input[type=checkbox]');
+    all.checked = on === rows.length;
+    all.indeterminate = on > 0 && on < rows.length;
+    h.lastElementChild.textContent = `${on}/${rows.length}`;
+  }
 }
 
 function rowFor(e) {
@@ -192,7 +221,7 @@ function rowFor(e) {
     e.on = cb.checked;
     setOverride(e, { on: e.on });
     row.classList.toggle('off', !e.on);
-    replan(); refreshPlaceholders(); renderCats(); renderPreview();
+    replan(); refreshPlaceholders(); renderCats(); renderPreview(); syncGroupBoxes();
     $('#count').textContent = `${state.ents.filter((x) => x.on).length} of ${state.ents.length} on`;
   });
   const orig = el('div', 'orig');

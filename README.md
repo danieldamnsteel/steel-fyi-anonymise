@@ -41,6 +41,6 @@ node tests/run.mjs tests/fixtures "$TMPDIR/anon-out" pseudonym   # also: label, 
 - Never turn on Cloudflare Web Analytics: the privacy text says it is off.
 
 To release a change:
-1. Bump `?v=` in index.html and every import (current: 20261221e): `sed -i '' 's/v=20261221e/v=NEWVERSION/g' public/index.html public/js/*.js`
+1. Bump `?v=` in index.html and every import (current: 20261221f): `sed -i '' 's/v=20261221f/v=NEWVERSION/g' public/index.html public/js/*.js`
 2. Run `node tests/run.mjs tests/fixtures "$TMPDIR/out" label` and check "TOTAL planted values left: 0".
 3. Commit and push to `main`. Cloudflare deploys it within a minute or two.

@@ -1,7 +1,7 @@
 // Anonymiser engine: finds personal and corporate data, builds consistent
 // pseudonyms, applies them, and re-scans the output for anything left.
 // Pure JavaScript, no network, no storage. Runs in the browser and in Node.
-import WORDS_STR from './words.js?v=20261221e';
+import WORDS_STR from './words.js?v=20261221f';
 
 /* ------------------------------------------------------------------ */
 /* Word lists                                                          */
@@ -23,7 +23,10 @@ anonymised anonymisation anonymize anonymized anonymization redact redacted reda
 nonconformity nonconformities nonconformance subcontractor subcontractors outsourced vendor vendors
 annex appendix appendices clause clauses subclause organisation organisations organisational
 programme programmes cheque cheques colour colours favour favourite centre centres licence licences
-whilst amongst appdata roaming localappdata programdata dotm dotx docm xlsm`.split(/\s+/);
+whilst amongst appdata roaming localappdata programdata dotm dotx docm xlsm
+admin admins tech techs comms geo infra ops secops devsecops itops sysops netops finops mlops dataops
+infosec opsec appsec netsec cloudsec soc noc helpdesk servicedesk uptime downtime failover backup backups
+zen hotdesk wfh hybrid offboard onboard upskill reskill rollout rollouts signoff sign-off`.split(/\s+/);
 for (const w of EXTRA_WORDS) WORDS.add(w);
 const EXTRA_SET = new Set(EXTRA_WORDS);
 
@@ -55,7 +58,14 @@ byod mdm edr xdr siem asap fyi tbc tbd aob qa uat poc mvp eta eod cob bau ooo fa
 ni nhs hmrc dvla ons uk eu usa gmt utc bst sms otp pin pins id ids ssn iban bic swift ceo md ops sec devops ci cd
 sdk ide os ios ram cpu gpu ssd hdd usb hdmi wifi lte isp msp mssp soc2 iso27001 cyber essentials ce ceplus pen
 rbac abac iam pam mdr ndr waf ddos xss csrf sqli owasp cve cves cvss sast dast iast rasp sca sbom bcp drp bia rto rpo
-mtpd cia ai ml llm llms gpt nlp ocr crm erp hris ats cms lms pos b2b b2c smb sme smes`.split(/\s+/));
+mtpd cia ai ml llm llms gpt nlp ocr crm erp hris ats cms lms pos b2b b2c smb sme smes
+itsm itil itam cmdb mttr mttd mtta mtbf sdlc sdl ssdlc vm db dc os ip otp ad aad gpo ou ldap saml oidc oauth scim
+siem soar ztna zta sase casb dlp ueba ids ips ngfw utm nac pki hsm kms mde mdfe mdo mdi mdca asr eop atp
+cspm cwpp cnapp iac ci/cd sso2 vdi rdp ssh sftp ftp smtp imap pop3 dkim dmarc spf bimi hsts csp cors
+nis2 cra dsp iso9001 iso27701 iso42001 iso22301 soc1 hippa hitrust fedramp cmmc fips ccpa cpra pipeda lgpd
+ncsc ce+ caf cyberessentials enisa cisa nsa fbi mitre attck nvd cwe kev epss ttps ioc iocs apt
+numpages page pageref mergeformat mergefield hyperlink toc sectionpages docvariable filename createdate savedate
+uk us rag kpi sop sops ism isp aup bcm bcms drp irp ir csirt cert sirt pir rca capa ncr ofi`.split(/\s+/));
 
 // Well-known brands: found, but left alone unless the person ticks them.
 const BRANDS = new Set(`microsoft google alphabet amazon aws azure apple meta facebook linkedin twitter x slack zoom
@@ -73,7 +83,37 @@ fortinet fortigate paloalto checkpoint zscaler netskope kaspersky mcafee norton 
 citrix servicenow pagerduty opsgenie statuspage grafana prometheus elastic kibana logstash ansible puppet chef jenkins
 circleci travis vimeo loom webex gotomeeting ringcentral dialpad aircall gong chorus outreach salesloft apollo zoominfo
 clearbit segment mixpanel amplitude hotjar optimizely contentful strapi sanity webflow godaddy namecheap ionos ovh hetzner
-linode akamai fastly imperva incapsula`.split(/\s+/));
+linode akamai fastly imperva incapsula
+intune entra defender sentinel purview autopilot autopatch azuread exchange sharepointonline msteams onenote
+yubikey yubikeys yubico duo authy authenticator pfsense wazuh graylog securityonion suricata zeek snort ossec
+elasticsearch fleet paessler
+arcticwolf darktrace huntress auvik blackpoint todyl coalfire vectra cybereason carbonblack trellix fireeye mandiant
+cortex xsoar xdr elasticfleet tanium ninjaone ninjarmm datto kaseya connectwise atera n-able solarwinds manageengine
+lansweeper snipeit prtg snipe-it freshservice jamfpro mosyle addigy hexnode sophoscentral bitlocker filevault
+keeper nordpass nordvpn expressvpn tailscale zerotier wireguard openvpn twingate perimeter81 cato meraki
+ubiquiti unifi aruba juniper opnsense zenarmor zenarmour sonicwall watchguard barracuda forcepoint symantec broadcom trendmicro webroot
+acronis rubrik cohesity veeam backblaze commvault druva carbonite nakivo synology qnap netapp purestorage nutanix proxmox
+hyperv hyper-v esxi vsphere vcenter citrixadc netscaler f5 nginx apache iis tomcat
+ipad ipads iphone iphones macbook macbooks imac mac macs pixel chromebook chromebooks thinkpad surface
+aig axa aviva allianz chubb hiscox beazley zurich travelers markel cfc coalition at-bay lloyd's
+knowbe4 usecure culture-ai hoxhunt cyberready phished metacompliance ninjio
+github githubs bitwarden vaultwarden hashicorp vault okta onelogin pingidentity jumpcloud cyberark beyondtrust
+crowdstrikefalcon falcon s1 sentinelone singularity tenableio nessus openvas greenbone burpsuite zap owaspzap
+detectify intruder probely acunetix invicti snyk dependabot sonarqube sonarcloud semgrep checkmarx veracode
+chatgpt claude gemini copilot perplexity midjourney grammarly otter fireflies
+gsuite workspace googleworkspace m365 o365 office365 microsoft365 azuredevops ado bamboo bitbucketpipelines
+mimecast proofpoint abnormal ironscales avanan egress tessian cloudflareone zscalerinternet umbrella dnsfilter
+vanta drata secureframe thoropass hyperproof onetrust tugboat`.split(/\s+/));
+
+// Countries, states and provinces: too broad to identify anyone on their own.
+const REGIONS = new Set(`alberta ontario quebec manitoba saskatchewan yukon nunavut labrador newfoundland
+nova scotia brunswick prince edward island british columbia
+alabama alaska arizona arkansas california colorado connecticut delaware florida georgia hawaii idaho illinois
+indiana iowa kansas kentucky louisiana maine maryland massachusetts michigan minnesota mississippi missouri montana
+nebraska nevada hampshire jersey mexico york carolina north south dakota ohio oklahoma oregon pennsylvania rhode
+tennessee texas utah vermont virginia washington west wisconsin wyoming
+queensland victoria tasmania new wales western territory capital northern
+england scotland wales ireland canada usa america united states kingdom australia zealand europe`.split(/\s+/));
 
 const FREE_MAIL = new Set(`gmail.com googlemail.com outlook.com hotmail.com hotmail.co.uk live.com live.co.uk msn.com
 yahoo.com yahoo.co.uk ymail.com icloud.com me.com mac.com aol.com protonmail.com proton.me pm.me gmx.com gmx.co.uk
@@ -136,7 +176,9 @@ const isUpper = (s) => s === s.toUpperCase() && s !== s.toLowerCase();
 const isLower = (s) => s === s.toLowerCase() && s !== s.toUpperCase();
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
 
+const CONTRACTION = /^[\p{L}]+(?:['’](?:m|d|ve|re|ll|s|t)|n['’]t)$/iu;
 export function isWord(w) {
+  if (CONTRACTION.test(w)) w = w.replace(/n['’]t$/i, '').replace(/['’]\p{L}+$/u, '');
   let x = lowerSameLength(fold(w)).replace(/['’]s$/, '').replace(/['’]$/, '');
   if (x.length <= 2) return true;
   if (WORDS.has(x)) return true;
@@ -148,9 +190,27 @@ export function isWord(w) {
   if (x.endsWith('ing')) tries.push(x.slice(0, -3), x.slice(0, -3) + 'e');
   if (x.endsWith('ly')) tries.push(x.slice(0, -2));
   if (x.endsWith('er')) tries.push(x.slice(0, -2), x.slice(0, -1));
-  if (x.includes('-')) return x.split('-').every((p) => p.length < 2 || WORDS.has(p));
+  if (x.includes('-')) return x.split('-').every((p) => p.length <= 2 || WORDS.has(p));
   return tries.some((t) => WORDS.has(t));
 }
+// "VMs", "DBs", "OSes": an acronym with a plural ending.
+const pluralAcronym = (w) => /^[A-Z]{2,6}(?:e?s)$/.test(w) && !/^[A-Z]+$/.test(w);
+const knownPluralAcronym = (w) => pluralAcronym(w) && (ACRONYMS.has(w.replace(/e?s$/, '').toLowerCase()) || w.replace(/e?s$/, '').length <= 4);
+// "Microsoft Intune", "ElasticFleet", "ZenArmour", "iPads": brand names and products.
+const squashW = (w) => w.toLowerCase().replace(/[^a-z0-9]/g, '');
+function isBrandish(w) {
+  const q = squashW(w);
+  if (!q) return false;
+  if (BRANDS.has(q) || BRANDS.has(q.replace(/e?s$/, ''))) return true;
+  const parts = w.split(/(?<=\p{Ll})(?=\p{Lu})/u);
+  return parts.length > 1 && BRANDS.has(squashW(parts[0]));
+}
+// Words that follow a first name but are never part of it: "Andrew How to...", "Lynda Findings:".
+// Kept short on purpose: surnames like Green, Fields or Summers must stay.
+const TRAILING_NOT_NAME = new Set(`how what when where why who whom which whose to is was are were has had have will would
+can could should may might must did does do said says asked replied also only just then and or but if so as at on in
+findings finding actions action notes note comments comment summary response responses update updates status owner owners
+review reviews approval approvals feedback questions question answers answer tasks task todo agenda minutes`.split(/\s+/));
 const isMonthOrDay = (w) => { const l = w.toLowerCase().replace(/\.$/, ''); return MONTHS.includes(l) || DAYS.includes(l); };
 
 /* ------------------------------------------------------------------ */
@@ -346,6 +406,7 @@ export function createEngine({ nlp } = {}) {
   }
   function plausiblePerson(toks, strong) {
     if (!toks.length) return false;
+    if (toks.some((t) => isBrandish(t) || (isUpper(t) && t.length >= 2 && ACRONYMS.has(t.toLowerCase())))) return false;
     if (toks.some((t) => STOP.has(t.toLowerCase().replace(/\.$/, '')) && !isFirstName(t))) return false;
     if (toks.some((t) => ORG_WORD_SET.has(t.toLowerCase()))) return false;
     if (toks.every((t) => isUpper(t)) && toks.join('').length <= 4) return false;
@@ -363,6 +424,10 @@ export function createEngine({ nlp } = {}) {
 
     const addPerson = (toks, conf, source, extra = {}) => {
       toks = toks.slice();
+      if (toks.some((t) => isBrandish(t))) return null;
+      // A first name followed by an ordinary word is a name then a heading or verb: "Lynda Findings", "Andrew How".
+      const weak = source === 'nlp' || source === 'net' || source === 'greeting';
+      if (weak && toks.length === 2 && isFirstName(toks[0]) && TRAILING_NOT_NAME.has(toks[1].toLowerCase()) && !isLastName(toks[1])) toks = [toks[0]];
       while (toks.length && STOP.has(toks[toks.length - 1].toLowerCase()) && !isFirstName(toks[toks.length - 1])) toks.pop();
       if (!toks.length || toks.some((t) => STOP.has(t.toLowerCase().replace(/\.$/, '')) && !isFirstName(t))) return null;
       const value = toks.join(' ');
@@ -371,13 +436,17 @@ export function createEngine({ nlp } = {}) {
     };
     const addOrg = (value, conf, source, extra = {}) => {
       const acr = value.match(/\(\s*["“]?([A-Z][A-Z0-9&]{1,6})["”]?\s*\)/);
-      value = value.replace(/\([^)]*\)?/g, ' ').split(/\s[–—|-]\s|:\s/).pop()
+      value = value.replace(/\([^)]*\)?/g, ' ').split(/\s[–—|-]\s|:\s|\.+\s/).pop()
       value = value.replace(/^(the|The)\s+/, '').replace(/[\s,.;:?!]+$/, '').replace(/\s+/g, ' ').trim();
       if (value.length < 2 || isKept(value)) return null;
       if (/['’]s(\s|$)/.test(value)) return null;
+      const owords = value.split(/\s+/);
+      const hasLegal = LEGAL_SUFFIX.includes(owords[owords.length - 1].toLowerCase());
+      // "NIST Data Security", "Patch Management", "Cyber Insurance": topics, not organisations.
+      if (!hasLegal && conf < 4 && owords.every((w) => isWord(w) || ACRONYMS.has(w.toLowerCase()) || /^(&|and|of|for|the)$/i.test(w))) return null;
       if (!value.split(/\s+/).every((w) => /^[\p{Lu}\d&]/u.test(w) || /^(&|and|of|for|the|de|du|von|van|und|et|y)$/.test(w))) return null;
       const core = orgCore(value);
-      const brand = BRANDS.has(squash(core));
+      const brand = BRANDS.has(squash(core)) || isBrandish(core.split(/\s+/)[0]);
       const ent = addEntity(reg, { key: 'org:' + squash(core), type: 'org', value, conf, source, category: brand ? 'brand' : 'org', ...extra });
       if (acr) ent.extraVariants.push({ text: acr[1], role: 'acronym', sensitive: true });
       return ent;
@@ -575,7 +644,7 @@ export function createEngine({ nlp } = {}) {
         name = words.join(' ') + ' ' + m[2];
         const suffix = m[2].toLowerCase();
         const legal = LEGAL_SUFFIX.includes(suffix) || /^(pty|& co|co\.)/.test(suffix);
-        const distinctive = words.some((w) => !isWord(w) || /[\p{Lu}].*[\p{Lu}]/u.test(w.slice(1)));
+        const distinctive = words.some((w) => !ACRONYMS.has(w.toLowerCase()) && (!isWord(w) || /[\p{Lu}].*[\p{Lu}]/u.test(w.slice(1))));
         if (!legal && !distinctive) return;
         if (!legal && GENERIC_ORG_WORDS.has(suffix) && words.length === 1 && isWord(words[0])) return;
         addOrg(name, legal ? 3 : 2, 'suffix');
@@ -595,7 +664,7 @@ export function createEngine({ nlp } = {}) {
       for (let i = 0; i < text.length; i += CH) {
         let chunk = text.slice(i, i + CH + 200);
         let doc;
-        try { doc = nlp(chunk.replace(/[ \t]*\n[ \t\n]*/g, '. ')); } catch { continue; }
+        try { doc = nlp(chunk.replace(/([.!?:;])?[ \t]*\n[ \t\n]*/g, (m, p) => (p ? p + ' ' : '. '))); } catch { continue; }
         for (const p of doc.people().out('array')) {
           const toks = nameTokens(p);
           if (!toks.length || toks.length > 4) continue;
@@ -615,6 +684,14 @@ export function createEngine({ nlp } = {}) {
           const v = pl.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '').trim();
           if (!v || v.length < 3 || v.split(/\s+/).length > 4) continue;
           if (STOP.has(v.toLowerCase()) || isMonthOrDay(v) || !/^\p{Lu}/u.test(v)) continue;
+          // "Boundary", "Security": ordinary words NLP mistook for places.
+          if (!/\s/.test(v) && isWord(v) && !lexTag(v)) continue;
+          if (v.split(/\s+/).some((w) => isBrandish(w))) continue;
+          // "Alberta, Canada": too broad to identify anyone. Keep any town in front of it.
+          const plParts = v.split(/,\s*/);
+          while (plParts.length && plParts[plParts.length - 1].split(/\s+/).every((w) => REGIONS.has(w.toLowerCase()) || STOP.has(w.toLowerCase()) || /^(of|the)$/i.test(w))) plParts.pop();
+          if (!plParts.length) continue;
+          if (plParts.length < v.split(/,\s*/).length) { const town = plParts.join(', '); if (!isKept(town)) addEntity(reg, { key: 'location:' + squash(town), type: 'location', value: town, conf: 2, source: 'nlp' }); continue; }
           if (isKept(v)) continue;
           addEntity(reg, { key: 'location:' + squash(v), type: 'location', value: v, conf: 2, source: 'nlp' });
         }
@@ -668,7 +745,8 @@ export function createEngine({ nlp } = {}) {
         const lw = w.toLowerCase();
         const camel = /\p{Ll}\p{Lu}/u.test(w);
         let unknown = false;
-        if (STOP.has(lw) || isMonthOrDay(w)) unknown = false;
+        if (STOP.has(lw) || isMonthOrDay(w) || CONTRACTION.test(w) || knownPluralAcronym(w) || (REGIONS.has(lw) && !isFirstName(w))) unknown = false;
+        else if (pluralAcronym(w)) unknown = true;
         else if (isUpper(w)) unknown = w.length >= 4 && !ACRONYMS.has(lw) && !isWord(w) && !/\d/.test(w);
         else unknown = (camel && !ACRONYMS.has(lw) && !EXTRA_SET.has(lw)) || (!isWord(w) && !ACRONYMS.has(lw) && !/^\d/.test(w));
         if (/\d/.test(w) && !/^\p{L}+\d{0,2}$/u.test(w)) unknown = false;
